@@ -61,7 +61,7 @@ curl https://trifectasignals.com/fear-gauge.json
 }
 ```
 
-## Terms, in plain words
+## Basic Terms
 
 - Free for any use, personal or commercial.
 - Credit Trifecta Signals and link back to the feed's page where you can.
