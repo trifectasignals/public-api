@@ -1,0 +1,330 @@
+openapi: 3.0.3
+info:
+  title: Trifecta Signals Public API
+  version: 1.0.0
+  description: |
+    Free public data feeds from Trifecta Signals. Every endpoint is read-only,
+    needs no account and no API key, and updates on a daily or weekly cadence
+    after the underlying data is published.
+
+    The only condition of use is a credit link back to Trifecta Signals
+    (for example, "Data: Trifecta Signals" linking to
+    https://trifectasignals.com). The readings are published for education.
+    They are not financial advice.
+
+    A fifth feed, the Trifecta Credit Score, is documented in the README of
+    this repository. It is not in this spec yet because the endpoint itself
+    has not launched. It will be added here the day it goes live.
+  contact:
+    name: Trifecta Signals
+    url: https://trifectasignals.com/contact
+    email: support@trifectasignals.com
+  license:
+    name: Free to use with attribution
+    url: https://trifectasignals.com/api
+servers:
+  - url: https://trifectasignals.com
+    description: Production
+paths:
+  /fear-gauge.json:
+    get:
+      summary: Trifecta Fear Gauge (current reading and history)
+      description: |
+        A daily market sentiment score from 0 (extreme fear) to 100 (extreme
+        greed), computed after each US market close. The response carries the
+        current value and zone, the previous close, the six component scores,
+        recent readings, a settled history series, and the share of days spent
+        in each sentiment band.
+      operationId: getFearGauge
+      tags: [Sentiment]
+      responses:
+        '200':
+          description: The current Fear Gauge feed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GaugeFeed'
+  /oscillator.json:
+    get:
+      summary: Trifecta Oscillator (current reading and history)
+      description: |
+        A daily market oscillator on a -30 to +30 scale, computed after each
+        US market close. The response carries the current value and zone, the
+        previous close, recent readings, and a settled history series.
+      operationId: getOscillator
+      tags: [Sentiment]
+      responses:
+        '200':
+          description: The current Oscillator feed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GaugeFeed'
+  /consumer-health-data.json:
+    get:
+      summary: Consumer Health statistics (US household data)
+      description: |
+        The statistics behind the Trifecta Consumer Health page: household
+        debt and delinquency, debt service, saving, jobs, sentiment, and
+        credit conditions, each as published by its source agency (NY Fed,
+        Federal Reserve, BEA, BLS, and others), with its as-of period and
+        source. Rebuilt as new agency data is published.
+      operationId: getConsumerHealth
+      tags: [Economics]
+      responses:
+        '200':
+          description: The current Consumer Health feed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConsumerHealthFeed'
+  /sharpe-lookup.json:
+    get:
+      summary: Sharpe ratio lookup (US stocks and ETFs)
+      description: |
+        Precomputed Sharpe ratios for US stocks and ETFs over 1-year and
+        3-year windows, from daily closes. Each row also carries the
+        annualized return and annualized volatility for the window, so the
+        ratio can be checked rather than taken on trust. The file is one
+        JSON object keyed by ticker; it is large (about 800 KB) and is meant
+        to be fetched and cached, not polled.
+      operationId: getSharpeLookup
+      tags: [Stocks and ETFs]
+      responses:
+        '200':
+          description: The current Sharpe lookup file.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SharpeLookup'
+  /embed/fear-gauge:
+    get:
+      summary: Fear Gauge embed (HTML widget)
+      description: |
+        A self-contained HTML widget for embedding in a web page with a
+        single iframe. It reads the Fear Gauge feed and updates itself after
+        every close. Keeping the built-in credit line in place is the only
+        condition of use.
+      operationId: getFearGaugeEmbed
+      tags: [Embeds]
+      parameters:
+        - name: variant
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [full, badge, strip, bands]
+            default: full
+          description: full (640x190), badge (350x54), strip (fluid x 52), or bands panel (680x470).
+        - name: theme
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [dark, light]
+            default: dark
+      responses:
+        '200':
+          description: The widget HTML.
+          content:
+            text/html:
+              schema:
+                type: string
+  /embed/oscillator:
+    get:
+      summary: Oscillator embed (HTML widget)
+      description: |
+        A self-contained HTML widget for embedding in a web page with a
+        single iframe. It reads the Oscillator feed and updates itself after
+        every close. Keeping the built-in credit line in place is the only
+        condition of use.
+      operationId: getOscillatorEmbed
+      tags: [Embeds]
+      parameters:
+        - name: theme
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [dark, light]
+            default: dark
+      responses:
+        '200':
+          description: The widget HTML.
+          content:
+            text/html:
+              schema:
+                type: string
+components:
+  schemas:
+    GaugeFeed:
+      type: object
+      properties:
+        gauge:
+          type: string
+          example: Trifecta Fear Gauge
+        basis:
+          type: string
+          example: daily close
+        value:
+          type: number
+          example: 42.76
+        zone:
+          type: string
+          example: Fear
+        asOf:
+          type: string
+          format: date
+          example: '2026-12-18'
+        prevValue:
+          type: number
+        prevDate:
+          type: string
+          format: date
+        prevZone:
+          type: string
+        change:
+          type: number
+        components:
+          type: object
+          description: Component scores (Fear Gauge only).
+          additionalProperties:
+            type: number
+        componentLabels:
+          type: object
+          additionalProperties:
+            type: string
+        recent:
+          type: array
+          items:
+            $ref: '#/components/schemas/GaugePoint'
+        history:
+          type: array
+          items:
+            $ref: '#/components/schemas/GaugePoint'
+        bands:
+          type: object
+          description: Share of settled days spent in each sentiment band (Fear Gauge only).
+        page:
+          type: string
+          format: uri
+        feed:
+          type: string
+          format: uri
+      required: [gauge, value, zone, asOf]
+    GaugePoint:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        value:
+          type: number
+        zone:
+          type: string
+    ConsumerHealthFeed:
+      type: object
+      properties:
+        feed:
+          type: string
+        url:
+          type: string
+          format: uri
+        endpoint:
+          type: string
+          format: uri
+        generatedAt:
+          type: string
+          format: date-time
+        note:
+          type: string
+        statistics:
+          type: array
+          items:
+            $ref: '#/components/schemas/ConsumerHealthStatistic'
+      required: [feed, statistics]
+    ConsumerHealthStatistic:
+      type: object
+      properties:
+        key:
+          type: string
+        name:
+          type: string
+          example: Total Household Debt
+        section:
+          type: string
+        value:
+          type: number
+        valueFormatted:
+          type: string
+          example: $19.11T
+        unit:
+          type: string
+        asOf:
+          type: string
+        asOfLabel:
+          type: string
+        source:
+          type: string
+          example: NY Fed Household Debt and Credit
+        frequency:
+          type: string
+        sourceUrl:
+          type: string
+          format: uri
+    SharpeLookup:
+      type: object
+      properties:
+        meta:
+          type: object
+          properties:
+            rf:
+              type: number
+              description: Risk-free rate used, in percent.
+              example: 4.39
+            rfDate:
+              type: string
+              format: date
+            builtAt:
+              type: string
+              format: date-time
+            stocks:
+              type: integer
+            etfs:
+              type: integer
+        rows:
+          type: object
+          description: Keyed by ticker symbol.
+          additionalProperties:
+            $ref: '#/components/schemas/SharpeRow'
+      required: [meta, rows]
+    SharpeRow:
+      type: object
+      properties:
+        t:
+          type: string
+          description: '"S" for a stock, "E" for an ETF.'
+          enum: [S, E]
+        s:
+          type: string
+          description: Data source marker.
+        asOf:
+          type: string
+          format: date
+        'y1':
+          type: array
+          nullable: true
+          description: '[Sharpe ratio, annualized return %, annualized volatility %] over the trailing 1 year of daily closes. Null when the window cannot be computed.'
+          items:
+            type: number
+          minItems: 3
+          maxItems: 3
+        'y3':
+          type: array
+          nullable: true
+          description: '[Sharpe ratio, annualized return %, annualized volatility %] over the trailing 3 years of daily closes. Null when the window cannot be computed.'
+          items:
+            type: number
+          minItems: 3
+          maxItems: 3
+      required: [t, asOf]
