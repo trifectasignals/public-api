@@ -19,13 +19,8 @@ The readings are published for education. They aren't financial advice.
 | [Oscillator](https://trifectasignals.com/oscillator.json) | A daily market oscillator on a −30 to +30 scale, with recent readings and history | After every market close | [trifectasignals.com/oscillator](https://trifectasignals.com/oscillator) |
 | [Consumer Health](https://trifectasignals.com/consumer-health-data.json) | 44 US household statistics — debt, delinquency, income, saving, jobs, sentiment, credit conditions — each as published by its source agency, with its as-of period and source | As the agencies publish | [trifectasignals.com/consumer-health](https://trifectasignals.com/consumer-health) |
 | [Sharpe lookup](https://trifectasignals.com/sharpe-lookup.json) | Precomputed 1-year and 3-year Sharpe ratios for US stocks and ETFs, with the annualized return and volatility behind each ratio | Daily | [trifectasignals.com/sharpe-ratio](https://trifectasignals.com/sharpe-ratio) |
-| Credit Score | A single 0–100 score for US credit conditions, with the label and the tier spreads behind it | — | [trifectasignals.com/credit-spreads](https://trifectasignals.com/credit-spreads) |
+| [Credit Score](https://trifectasignals.com/api/credit-score) | A single 0–100 score for US credit conditions, with the label and the tier spreads behind it | Daily | [trifectasignals.com/credit-spreads](https://trifectasignals.com/credit-spreads) |
 
-The Credit Score endpoint (`GET https://trifectasignals.com/api/credit-score`)
-is built and ships with the next update of our
-[/api page](https://trifectasignals.com/api). It isn't live yet, so it isn't in
-the OpenAPI spec. We'll add it here the day it goes live rather than document
-an endpoint that doesn't answer.
 
 The full machine-readable spec for the live feeds is in
 [`openapi.yaml`](openapi.yaml). A ready-to-import Postman collection is in
