@@ -12,9 +12,6 @@ info:
     https://trifectasignals.com). The readings are published for education.
     They are not financial advice.
 
-    A fifth feed, the Trifecta Credit Score, is documented in the README of
-    this repository. It is not in this spec yet because the endpoint itself
-    has not launched. It will be added here the day it goes live.
   contact:
     name: Trifecta Signals
     url: https://trifectasignals.com/contact
@@ -97,6 +94,35 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/SharpeLookup'
+  /api/credit-score:
+    get:
+      summary: Trifecta Credit Score (current reading and spreads by tier)
+      description: |
+        A daily credit score from 0 to 100, with a plain-English label and
+        status line, plus the option-adjusted spread in basis points for
+        each corporate rating tier, from investment grade through CCC and
+        below. The response carries its as-of date and source note.
+      operationId: getCreditScore
+      tags: [Economics]
+      responses:
+        '200':
+          description: The current Credit Score feed.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  name: {type: string}
+                  score: {type: number}
+                  label: {type: string}
+                  scale: {type: string}
+                  asOf: {type: string, format: date}
+                  status: {type: string}
+                  spreads: {type: object}
+                  source: {type: string}
+                  page: {type: string, format: uri}
+                  data: {type: string, format: uri}
+                  credit: {type: string}
   /embed/fear-gauge:
     get:
       summary: Fear Gauge embed (HTML widget)
