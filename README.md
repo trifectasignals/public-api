@@ -11,6 +11,51 @@ condition is a credit link back to us, the way the feeds themselves do it:
 
 The readings are published for education. They aren't financial advice.
 
+## MCP server
+
+The same readings are also available to AI assistants through a remote
+[Model Context Protocol](https://modelcontextprotocol.io) (MCP) server.
+
+- **Endpoint:** https://trifectasignals.com/mcp
+- **Transport:** Streamable HTTP
+- **Authentication:** none — no account and no API key
+- **Access:** read-only
+
+| Tool | What it returns |
+| --- | --- |
+| `get_put_call_ratio` | The latest settled CBOE put/call ratios — total, equity, index and S&P 500 — with the previous session's total and the 10-day average of the total |
+| `get_fear_gauge` | The current Fear Gauge reading (0 to 100) with its zone, plus the previous reading, its date and zone, and the change |
+| `get_oscillator` | The current Market Oscillator reading with its zone, plus the previous reading, its date and zone, and the change |
+| `get_consumer_health` | The US consumer health dataset: 44 statistics on household debt, delinquency, income, employment, spending and credit conditions, as a compact summary of all 44 or in full detail by section or by single statistic |
+| `get_credit_score` | The Trifecta Credit Score, a 0 to 100 read on US corporate credit conditions, with its label and the published credit spreads behind it |
+| `get_headline_stats` | The headline track-record statistic: the percentage of confirmed signals that gained 10 percent or more within 180 days of confirmation, and the date the figure is current as of |
+| `get_sharpe_ratio` | The Sharpe ratio lookup for one US-listed stock or ETF: the 1-year and 3-year Sharpe ratio, annualized return and annualized volatility for each window |
+
+### Connect it
+
+**Claude** — add a custom connector named "Trifecta Signals" with the URL
+`https://trifectasignals.com/mcp` and the authentication fields left empty.
+
+**ChatGPT** — in developer mode, add the MCP server URL
+`https://trifectasignals.com/mcp` with authentication set to "none".
+
+**Gemini CLI** — add this to `settings.json`:
+
+```json
+{
+  "mcpServers": {
+    "trifecta-signals": {
+      "httpUrl": "https://trifectasignals.com/mcp",
+      "trust": true
+    }
+  }
+}
+```
+
+Full documentation is on the [docs page](https://docs.trifectasignals.com/api/mcp),
+and a step-by-step walkthrough is on the
+[connect page](https://trifectasignals.com/mcp-connect).
+
 ## The feeds
 
 | Feed | What you get | Updates | Docs page |
