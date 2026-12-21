@@ -27,7 +27,7 @@ The same readings are also available to AI assistants through a remote
 | `get_fear_gauge` | The current Fear Gauge reading (0 to 100) with its zone, plus the previous reading, its date and zone, and the change |
 | `get_oscillator` | The current Market Oscillator reading with its zone, plus the previous reading, its date and zone, and the change |
 | `get_consumer_health` | The US consumer health dataset: 44 statistics on household debt, delinquency, income, employment, spending and credit conditions, as a compact summary of all 44 or in full detail by section or by single statistic |
-| `get_credit_score` | The Trifecta Credit Score, a 0 to 100 read on US corporate credit conditions, with its label and the published credit spreads behind it |
+| `get_credit_health` | The Trifecta Credit Health score, a 0 to 100 gauge of corporate credit market health built from credit spreads, with its label and the published spreads behind it. A market indicator, not a personal credit score |
 | `get_headline_stats` | The headline track-record statistic: the percentage of confirmed signals that gained 10 percent or more within 180 days of confirmation, and the date the figure is current as of |
 | `get_sharpe_ratio` | The Sharpe ratio lookup for one US-listed stock or ETF: the 1-year and 3-year Sharpe ratio, annualized return and annualized volatility for each window |
 
@@ -64,7 +64,7 @@ and a step-by-step walkthrough is on the
 | [Oscillator](https://trifectasignals.com/oscillator.json) | A daily market oscillator on a −30 to +30 scale, with recent readings and history | After every market close | [trifectasignals.com/oscillator](https://trifectasignals.com/oscillator) |
 | [Consumer Health](https://trifectasignals.com/consumer-health-data.json) | 44 US household statistics — debt, delinquency, income, saving, jobs, sentiment, credit conditions — each as published by its source agency, with its as-of period and source | As the agencies publish | [trifectasignals.com/consumer-health](https://trifectasignals.com/consumer-health) |
 | [Sharpe lookup](https://trifectasignals.com/sharpe-lookup.json) | Precomputed 1-year and 3-year Sharpe ratios for US stocks and ETFs, with the annualized return and volatility behind each ratio | Daily | [trifectasignals.com/sharpe-ratio](https://trifectasignals.com/sharpe-ratio) |
-| [Credit Score](https://trifectasignals.com/api/credit-score) | A single 0–100 score for US credit conditions, with the label and the tier spreads behind it | Daily | [trifectasignals.com/credit-spreads](https://trifectasignals.com/credit-spreads) |
+| [Credit Health](https://trifectasignals.com/api/credit-score) | A single 0–100 score for US credit conditions, with the label and the tier spreads behind it | Daily | [trifectasignals.com/credit-spreads](https://trifectasignals.com/credit-spreads) |
 
 
 The full machine-readable spec for the live feeds is in
