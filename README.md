@@ -1,5 +1,7 @@
 # Trifecta Signals — Public API
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-trifectasignals-public-api-cac4d078/badge.svg)](https://www.tensorblock.co/mcp/servers/github-trifectasignals-public-api-cac4d078)
+
 We run [Trifecta Signals](https://trifectasignals.com), a small stock-market
 research site. Alongside the site, we publish a set of data feeds that anyone
 can use. They're free, they need no account and no API key, and this repo is
