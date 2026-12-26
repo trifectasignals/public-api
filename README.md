@@ -119,3 +119,14 @@ curl https://trifectasignals.com/fear-gauge.json
 Questions and corrections are welcome at support@trifectasignals.com.
 
 — The Trifecta Signals team
+
+## Rights
+
+© 2026 Sappen LLC. All rights reserved.
+
+This repository and its documentation are proprietary. They are published so
+anyone can read and follow them, not as open source, and no license is granted
+to copy or redistribute the repository itself. The data feeds are a different
+matter: using the data stays free for any use under Basic Terms above. Nothing
+here licenses the methods or software that produce the readings, which are not
+published.
